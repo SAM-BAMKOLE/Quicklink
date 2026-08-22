@@ -68,7 +68,7 @@ export function AnalyticsCharts({
           {overTime.length === 0 ? (
             <p className="py-12 text-center text-sm text-muted-foreground">No clicks yet</p>
           ) : (
-            <ChartContainer config={timeConfig} className="h-[240px] w-full">
+            <ChartContainer config={timeConfig} className="h-60 w-full">
               <LineChart data={overTime}>
                 <CartesianGrid vertical={false} />
                 <XAxis
@@ -95,7 +95,7 @@ export function AnalyticsCharts({
             {byCountry.length === 0 ? (
               <p className="py-8 text-center text-sm text-muted-foreground">No data yet</p>
             ) : (
-              <ChartContainer config={barConfig} className="h-[200px] w-full">
+              <ChartContainer config={barConfig} className="h-50 w-full">
                 <BarChart data={byCountry} layout="vertical">
                   <XAxis type="number" hide />
                   <ChartTooltip content={<ChartTooltipContent />} />
@@ -115,7 +115,7 @@ export function AnalyticsCharts({
             {byDevice.length === 0 ? (
               <p className="py-8 text-center text-sm text-muted-foreground">No data yet</p>
             ) : (
-              <ChartContainer config={barConfig} className="h-[200px] w-full">
+              <ChartContainer config={barConfig} className="h-50 w-full">
                 <BarChart data={byDevice}>
                   <XAxis dataKey="device" tickLine={false} axisLine={false} />
                   <ChartTooltip content={<ChartTooltipContent />} />
