@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import QRCode from "qrcode";
 import { Download } from "lucide-react";
 
@@ -21,28 +21,31 @@ export function QrCodeDialog({
   open: boolean;
   onOpenChange: (open: boolean) => void;
 }) {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const [canvasEl, setCanvasEl] = useState<HTMLCanvasElement | null>(null);
   const [url, setUrl] = useState("");
 
+  const canvasRef = useCallback((node: HTMLCanvasElement | null) => {
+    setCanvasEl(node);
+  }, []);
+
   useEffect(() => {
-    if (!open) return;
+    if (!open || !canvasEl) return;
+
     const fullUrl = `${window.location.origin}/${shortCode}`;
     setUrl(fullUrl);
 
-    if (canvasRef.current) {
-      QRCode.toCanvas(canvasRef.current, fullUrl, {
-        width: 240,
-        margin: 2,
-        color: { dark: "#000000", light: "#ffffff" },
-      }).catch((err) => console.error("QR render failed:", err));
-    }
-  }, [open, shortCode]);
+    QRCode.toCanvas(canvasEl, fullUrl, {
+      width: 240,
+      margin: 2,
+      color: { dark: "#000000", light: "#ffffff" },
+    }).catch((err) => console.error("QR render failed:", err));
+  }, [open, canvasEl, shortCode]);
 
   function downloadPng() {
-    if (!canvasRef.current) return;
+    if (!canvasEl) return;
     const link = document.createElement("a");
     link.download = `${shortCode}-qr.png`;
-    link.href = canvasRef.current.toDataURL("image/png");
+    link.href = canvasEl.toDataURL("image/png");
     link.click();
   }
 
